@@ -1,4 +1,7 @@
+"""Monta o APK sem aapt2: manifesto e recursos binários, ícones e zip alinhado."""
 import struct, zipfile, io, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
 from PIL import Image, ImageDraw
 
 OUT = sys.argv[1]
@@ -37,9 +40,10 @@ def strpool(strings, utf8=False):
 RID_LAUNCHER = 0x7f010000
 RID_FG = 0x7f010001
 
-manifest = ("manifest", [("versionCode", T_DEC, 2), ("versionName", T_STR, "1.1")], [
+manifest = ("manifest", [("versionCode", T_DEC, 3), ("versionName", T_STR, "2.0")], [
     ("uses-sdk", [("minSdkVersion", T_DEC, 24), ("targetSdkVersion", T_DEC, 34)], []),
     ("uses-permission", [("name", T_STR, "android.permission.INTERNET")], []),
+    ("uses-permission", [("name", T_STR, "android.permission.RECORD_AUDIO")], []),
     ("application", [("label", T_STR, "Libra"), ("icon", T_REF, RID_LAUNCHER), ("roundIcon", T_REF, RID_LAUNCHER),
                      ("allowBackup", T_BOOL, -1), ("hardwareAccelerated", T_BOOL, -1),
                      ("theme", T_REF, 0x01030241)], [  # Theme.Material.Light.NoActionBar
@@ -179,7 +183,7 @@ def fg():
     return im.resize((432, 432), Image.LANCZOS)
 
 L, F = legacy(), fg()
-L.save("/home/claude/apk/icon_preview.png")
+L.save(ROOT / "docs" / "icon.png")
 
 # ---------- zip (aligned) ----------
 entries = [
@@ -190,6 +194,7 @@ entries = [
     ("res/drawable/ic_fg.png", png(F), False),
     ("res/drawable-v26/ic_launcher.xml", ADAPTIVE, True),
     ("assets/index.html", open(HTML, "rb").read(), True),
+    ("assets/migrate.html", open(ROOT / "android" / "migrate.html", "rb").read(), True),
 ]
 with zipfile.ZipFile(OUT, "w") as z:
     for name, data, deflate in entries:

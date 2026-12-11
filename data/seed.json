@@ -1,0 +1,1812 @@
+[
+ {
+  "id": "6b148363a9b943849e7b96202ccf5eda",
+  "title": "1984",
+  "authors": [
+   "George Orwell"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "68d4467d7edd4b64834c835ce8d2d286",
+  "title": "2001 Uma Odisseia No Espaço",
+  "authors": [
+   "Arthur C. Clarke"
+  ],
+  "year": "2022",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-09-19",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "22feb10dd423809e9f58ea25c16df8e3",
+  "title": "38 Estratégias Para Vencer Qualquer Debate",
+  "authors": [
+   "Arthur Schopenhauer"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "start": "2025-07-13",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "99a25698f5aa447b9f20ac4610cfa25f",
+  "title": "5 Filmes que mudaram minha vida",
+  "authors": [
+   "Thiago Romariz"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-01-11",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/51jZbcGm2SL.jpg"
+ },
+ {
+  "id": "180eb10dd42380f98990cbf44f6feb64",
+  "title": "A cantiga dos pássaros e das serpentes",
+  "authors": [
+   "Suzanne Collins"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-01-04",
+  "end": "2025-01-31",
+  "image": "https://m.media-amazon.com/images/I/711wgxr7SDL._SL1500_.jpg"
+ },
+ {
+  "id": "35deb10dd42380b0832ced00417196d0",
+  "title": "A Cor Púrpura",
+  "authors": [
+   "Alice Walker"
+  ],
+  "year": "2026",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2026-04-27",
+  "end": "2026-05-26",
+  "image": ""
+ },
+ {
+  "id": "ebb7ef7212cb42fb88955f87ecb7f066",
+  "title": "A corrente",
+  "authors": [
+   "Adrian McKinty"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "52a8166df7b345cdbe63de499526003e",
+  "title": "A Esperança",
+  "authors": [
+   "Suzanne Collins"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2024-02-19",
+  "end": "2024-04-06",
+  "image": "https://m.media-amazon.com/images/I/715ejknjS4L._SL1500_.jpg"
+ },
+ {
+  "id": "a84af92e35c3408b9a00a823c16e2770",
+  "title": "A filha de Auschwitz",
+  "authors": [
+   "Lily Graham"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "142debc9e9c64272b6255440ac345556",
+  "title": "A metamorfose",
+  "authors": [
+   "Franz Kafka"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-08-15",
+  "end": "2022-08-20",
+  "image": ""
+ },
+ {
+  "id": "ec0d069dd2774ad688e4ea26bc17e0e1",
+  "title": "A morte no Nilo",
+  "authors": [
+   "Agatha Christie"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "f128cf1c01f645d999406fb99b1f1ffc",
+  "title": "A paciente silenciosa",
+  "authors": [
+   "Alex Michaelides"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "74e3556dbd3f4091ab2e235852e318f1",
+  "title": "A pequena caixa de Gwendy",
+  "authors": [
+   "Stephen King"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "42dfc937aa764d1a8e42bbc4df1a6dc9",
+  "title": "A revolução dos bichos",
+  "authors": [
+   "George Orwell"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "897c216212234be0bda05b88518e6739",
+  "title": "Abduzida",
+  "authors": [
+   "Jéssica Macedo"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-01-08",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/41P3jvN6b5L.jpg"
+ },
+ {
+  "id": "48aaec216c01457694a31f90605e55d2",
+  "title": "Admirável mundo novo",
+  "authors": [
+   "Aldous Huxley"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "2c8eb10dd423802cac1de4736d2968e5",
+  "title": "Amanhecer na colheita",
+  "authors": [
+   "Suzanne Collins"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-12-12",
+  "end": "2025-12-25",
+  "image": ""
+ },
+ {
+  "id": "5d90a5a7bb1246b1a5cd6775e341e295",
+  "title": "Arrume a sua cama",
+  "authors": [
+   "William H. McRaven"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2022-01-10",
+  "end": "2022-01-16",
+  "image": ""
+ },
+ {
+  "id": "4253e424ab5d498994bcf92917412b9c",
+  "title": "As armas da persuasão: Como influenciar e não se deixar influenciar",
+  "authors": [
+   "Robert B. Cialdin"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2022-12-29",
+  "end": "2023-01-01",
+  "image": "https://m.media-amazon.com/images/I/71mWm5Oq7cL.jpg"
+ },
+ {
+  "id": "65fc0ec8f2f0435caa38444d32e09567",
+  "title": "As outras pessoas",
+  "authors": [
+   "C. J. Tudor"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "24aff00b9b6b40b59ed5a810cdee0554",
+  "title": "As sombras de outubro",
+  "authors": [
+   "Søren Sveistrup"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "16c95f96c0fc4f9aaff336910644b486",
+  "title": "Blade Runner",
+  "authors": [
+   "Philip K. Dick"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-07-27",
+  "end": "2025-11-30",
+  "image": ""
+ },
+ {
+  "id": "3d5eb10dd423806ea883e5ebd4fb4354",
+  "title": "Brasil: uma biografia",
+  "authors": [
+   "Lilia Moritz Schwarcz",
+   "Heloisa Murgel Starling"
+  ],
+  "year": "2026",
+  "status": "Inconcluso",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "start": "2026-09-06",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "047dd5a2a3c64a8f9a0eaf346505d6cd",
+  "title": "Chainsaw Man Vol. 1",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-01",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71QS2yNxhoL._SL1463_.jpg"
+ },
+ {
+  "id": "028fd7dc4ae14c9d8f190359635e3c39",
+  "title": "Chainsaw Man Vol. 10",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-12",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71fJJQq2E4L._AC_UF1000,1000_QL80_.jpg"
+ },
+ {
+  "id": "3da8b8dbaf1f49ed8eef7cc37c66a109",
+  "title": "Chainsaw Man Vol. 11",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-15",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71JOiChQYgL._SL1500_.jpg"
+ },
+ {
+  "id": "1a7101a36c0d4b40bbe991cd0bee70a1",
+  "title": "Chainsaw Man Vol. 2",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-02",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/61X3UA1SKiS._AC_UF1000,1000_QL80_.jpg"
+ },
+ {
+  "id": "58f60d341f5f401db2c8558b413f86fd",
+  "title": "Chainsaw Man Vol. 3",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-03",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71lUHEfjIFL._AC_UF1000,1000_QL80_.jpg"
+ },
+ {
+  "id": "8cc59c5acf8c44dcb4b2695663804879",
+  "title": "Chainsaw Man Vol. 4",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-03",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71iWmNva4fL._AC_UF1000,1000_QL80_.jpg"
+ },
+ {
+  "id": "141b6c79bef84a3dbda74a8d3c60223b",
+  "title": "Chainsaw Man Vol. 5",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-03",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/718HFh0bdBL._SL1468_.jpg"
+ },
+ {
+  "id": "410fa102c9854914bee93cdb52415f7f",
+  "title": "Chainsaw Man Vol. 6",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-03",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71zvBYl-k7L._SL1462_.jpg"
+ },
+ {
+  "id": "68a7e7508e014786b6025957920b32d8",
+  "title": "Chainsaw Man Vol. 7",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-11",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/51ldrR5PaIL.jpg"
+ },
+ {
+  "id": "32a96a4385b04d6c9d3b43cd3b7c794d",
+  "title": "Chainsaw Man Vol. 8",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-11",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71FhFfMsWjL._SL1467_.jpg"
+ },
+ {
+  "id": "04961f30315c436598ad47150053b300",
+  "title": "Chainsaw Man Vol. 9",
+  "authors": [
+   "Tatsuki Fujimoto"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-01-12",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/81eCDxRN5pL._SL1500_.jpg"
+ },
+ {
+  "id": "78230efe37814daca4f1ce4aec1620d2",
+  "title": "Clube da Luta",
+  "authors": [
+   "Chuck Palahniuk"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-03-07",
+  "end": "2023-03-11",
+  "image": "https://m.media-amazon.com/images/I/41j+GUfNbBL._AC_UF1000,1000_QL80_.jpg"
+ },
+ {
+  "id": "5354b96d94264982b7d8bc76d42af788",
+  "title": "Coelho 13°",
+  "authors": [
+   "Tânia Del Rio"
+  ],
+  "year": "2019",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "c6b80781630a497f8ef40ba6543b584b",
+  "title": "Convergente",
+  "authors": [
+   "Veronica Roth"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "37d080d4974645e2b45ca6c26d4a3aa4",
+  "title": "Coraline",
+  "authors": [
+   "Neil Gaiman"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-05-19",
+  "end": "2022-05-21",
+  "image": ""
+ },
+ {
+  "id": "36deb10dd423804ebc1fcd58eef7aca5",
+  "title": "Crime e castigo",
+  "authors": [
+   "Dostoievski"
+  ],
+  "year": "2026",
+  "status": "Inconcluso",
+  "types": [],
+  "shelves": [],
+  "start": "2026-05-26",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "edd9691f7b2b4c3dad6310d60736a1d6",
+  "title": "Dentro da baleia e outros ensaios",
+  "authors": [
+   "George Orwell"
+  ],
+  "year": "",
+  "status": "Inconcluso",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "dabdb1fb854b416c8b8d85e998605160",
+  "title": "Divergente",
+  "authors": [
+   "Veronica Roth"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "cc8e689eb56a44b4946e879e8d95a641",
+  "title": "Diário de Anne Frank",
+  "authors": [
+   "Anne Frank"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-08-05",
+  "end": "2022-08-14",
+  "image": ""
+ },
+ {
+  "id": "d27260ec9c114ecb9497b492b6307aa1",
+  "title": "Em Chamas",
+  "authors": [
+   "Suzanne Collins"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2024-02-03",
+  "end": "2024-02-19",
+  "image": "https://m.media-amazon.com/images/I/71hX09mm4rL._SL1500_.jpg"
+ },
+ {
+  "id": "259eb10dd423802e8f42cc2195acca94",
+  "title": "Entendendo Algoritmos",
+  "authors": [
+   "Aditya Y. Bhargava"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-08-18",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "0e9345e103be4cfd90616a134a3b6c67",
+  "title": "Estação Carandiru",
+  "authors": [
+   "Drauzio Varella"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-07-07",
+  "end": "2024-08-30",
+  "image": "https://5934488p.ha.azioncdn.net/capas-livros/9788571648975-drauzio-varella-estacao-carandiru-2764199296.jpg"
+ },
+ {
+  "id": "9c53869b219c406891d5d15deb21337b",
+  "title": "Eu Sou a Lenda",
+  "authors": [
+   "Richard Matheson"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-02-28",
+  "end": "2023-03-05",
+  "image": "https://m.media-amazon.com/images/I/61jhTWJ4nkL.jpg"
+ },
+ {
+  "id": "d194eeb7f9b348b2bc9dd56d63c75bd8",
+  "title": "Eu sou Malala",
+  "authors": [
+   "Malala Yousafzai"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2022-07-11",
+  "end": "2022-10-09",
+  "image": ""
+ },
+ {
+  "id": "fb71e484f9384db4996ead600396b6ac",
+  "title": "Eu, Robô",
+  "authors": [
+   "Isaac Asimov"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "4487a20b65484c2387d99e8851679313",
+  "title": "Flores Para Algernon",
+  "authors": [
+   "Daniel Keyes"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-01-26",
+  "end": "2023-02-26",
+  "image": "https://m.media-amazon.com/images/I/41tpztfvPML.jpg"
+ },
+ {
+  "id": "18556869f32d4d10b82f60c4fed0792b",
+  "title": "Harry Potter e a câmara secreta",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "year": "20212022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-01-02",
+  "end": "2022-01-03",
+  "image": ""
+ },
+ {
+  "id": "294d94a2023645a1b4396b313340fb4f",
+  "title": "Harry Potter e a Ordem da Fênix",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-01-16",
+  "end": "2022-01-22",
+  "image": ""
+ },
+ {
+  "id": "071e57b56365419ab75768d93e31bc3a",
+  "title": "Harry Potter e a pedra filosofal",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "year": "20212022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-01-01",
+  "end": "2022-01-02",
+  "image": ""
+ },
+ {
+  "id": "aa01bc2cae4a4d1e94817a700ce84cae",
+  "title": "Harry Potter e as Relíquias da Morte",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-01-30",
+  "end": "2022-02-06",
+  "image": ""
+ },
+ {
+  "id": "fc99ad6aa2d644cba95c216473660391",
+  "title": "Harry Potter e o cálice de fogo",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-01-09",
+  "end": "2022-01-15",
+  "image": ""
+ },
+ {
+  "id": "8cac0a91528d487292e82eef6abd46f6",
+  "title": "Harry Potter e o enigma do príncipe",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-01-23",
+  "end": "2022-01-28",
+  "image": ""
+ },
+ {
+  "id": "f7d73c973ef54d1bbbd24c19b0c4e670",
+  "title": "Harry Potter e o pricioneiro de Askaban",
+  "authors": [
+   "J. K. Rowling"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-01-04",
+  "end": "2022-01-07",
+  "image": ""
+ },
+ {
+  "id": "2962482806d649c78a68b24249947354",
+  "title": "Homo Deus: Uma Breve História do Amanhã",
+  "authors": [
+   "Yuval Harari"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-06-21",
+  "end": "2023-07-09",
+  "image": "https://m.media-amazon.com/images/I/81ql3Ty2O2L.jpg"
+ },
+ {
+  "id": "ae3a133d01d64ffb85b277b366160b83",
+  "title": "Inglês em tempo recorde: Segredo dos poliglotas",
+  "authors": [
+   "Edward W. Cooper"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-01-02",
+  "end": "2023-01-07",
+  "image": "https://m.media-amazon.com/images/I/51FWRoyPniL.jpg"
+ },
+ {
+  "id": "07e0ad23895a41de974e164de921d0b7",
+  "title": "Insurgente",
+  "authors": [
+   "Veronica Roth"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "20aeb10dd42380e7a040ea756206d3fe",
+  "title": "Internet das Coisas",
+  "authors": [
+   "Eduardo Magrani"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-06-01",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "5564a4285c224ccbbe176baf1edcac9c",
+  "title": "Jogos Vorazes",
+  "authors": [
+   "Suzanne Collins"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2024-01-27",
+  "end": "2024-02-02",
+  "image": "https://m.media-amazon.com/images/I/71WOkspHbOL._SL1500_.jpg"
+ },
+ {
+  "id": "f189313ec19e410a970f2b42ca88282b",
+  "title": "Juntos somos eternos",
+  "authors": [
+   "Jeff Zentner"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-07-03",
+  "end": "2022-08-03",
+  "image": ""
+ },
+ {
+  "id": "59943725b97341ea8a449357b9ad1ae0",
+  "title": "Labirinto do Fauno",
+  "authors": [
+   "Cornelia Funke"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-04-26",
+  "end": "2022-05-11",
+  "image": ""
+ },
+ {
+  "id": "9d08af55aaab4c3d86139387627db4c7",
+  "title": "Leitura Dinâmica: Ultrapassando seus Limites",
+  "authors": [
+   "Edward W. Cooper"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2022-12-25",
+  "end": "2022-12-27",
+  "image": "https://m.media-amazon.com/images/I/51PucDuVa5L.jpg"
+ },
+ {
+  "id": "7f4e9a0cfd184114982d9c83fe9821c6",
+  "title": "Manual de assassinato para boas garotas",
+  "authors": [
+   "Holly Jackson"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "2e5bedbb5a034a948f31f4d49aebaa69",
+  "title": "Maze Runner: correr ou morrer",
+  "authors": [
+   "James Dashner"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "1d8eb10dd423809cbcf7ebc0216edc26",
+  "title": "Memórias póstumas de Brás Cubas",
+  "authors": [
+   "Machado de Assís"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-04-16",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/715atMPjfhL._SL1500_.jpg"
+ },
+ {
+  "id": "18eeb10dd42380e98f72d41f0477b3a1",
+  "title": "Monster Kanzenban Vol. 1",
+  "authors": [
+   "Naoki Urasawa"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-01-26",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/81VI6wwVzVL._SL1500_.jpg"
+ },
+ {
+  "id": "2bcf5e553a214926a98e7d778563cb28",
+  "title": "Mortos não contam segredos",
+  "authors": [
+   "Karen McManus"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "bff53ab7b2d04ed79a1fb4cfeb9fccb5",
+  "title": "Muito além do inverno",
+  "authors": [
+   "Isabel Allende"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "f1422b61f19946abb12a3f4a0a7065fd",
+  "title": "Na Minha Pele",
+  "authors": [
+   "Lázaro Ramos"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-08-27",
+  "end": "2022-09-08",
+  "image": ""
+ },
+ {
+  "id": "8fb277bc1c68405daa24cec3bc520263",
+  "title": "Natureza morta",
+  "authors": [
+   "Louise Penny"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "3e7eb10dd42380a8860ec7d5310305db",
+  "title": "O Andar do Bêbado",
+  "authors": [],
+  "year": "2026",
+  "status": "Lendo",
+  "types": [],
+  "shelves": [],
+  "start": "2026-09-26",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "2bf8c7458d294c6280ae98193babaac9",
+  "title": "O Centauro Guardião",
+  "authors": [
+   "Christian David"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "86d13ad93dbd410a9cc613da65b1799e",
+  "title": "O Chamado Selvagem",
+  "authors": [
+   "Jack London"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2023-11-18",
+  "end": "2023-12-26",
+  "image": "https://m.media-amazon.com/images/I/81Uuo6SDTNL._SL1500_.jpg"
+ },
+ {
+  "id": "1cbeb10dd42380f8a6c2c926ff223d12",
+  "title": "O Conto de Aia",
+  "authors": [
+   "Margaret Atwood"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-04-04",
+  "end": "2025-04-16",
+  "image": "https://m.media-amazon.com/images/I/91AHNAr638L._AC_UF1000,1000_QL80_FMwebp_.jpg"
+ },
+ {
+  "id": "9f672dd958764618add128d3c80bf64f",
+  "title": "O Cortiço",
+  "authors": [
+   "Aluísio Azevedo"
+  ],
+  "year": "",
+  "status": "Inconcluso",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "a91d140e4ce64842b7443b880cf339d5",
+  "title": "O Gene Egoísta",
+  "authors": [
+   "Richard Dawkins"
+  ],
+  "year": "2024",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-08-18",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/71SqU4W8v0L._SL1500_.jpg"
+ },
+ {
+  "id": "78f276e139fb4ddb93ca2f16ffccd297",
+  "title": "O Grande Gatsby",
+  "authors": [
+   "F. Scott Fitzgerald"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-03-13",
+  "end": "2023-03-25",
+  "image": "https://m.media-amazon.com/images/I/71Lwg0Bc3TL.jpg"
+ },
+ {
+  "id": "5055d7399da4458eb8a79d04c3c82edc",
+  "title": "O grito do hip hop",
+  "authors": [
+   "Luiz Puntel"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-11-30",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "a3e05cb65c1041c3914309d6755f1a8a",
+  "title": "O Guaraní",
+  "authors": [
+   "José de Alencar"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-07-12",
+  "end": "2023-07-17",
+  "image": "https://m.media-amazon.com/images/I/51VSeRFECbL.jpg"
+ },
+ {
+  "id": "f7c95a7f7d8448b199b2ebe8053e84d6",
+  "title": "O homem de giz",
+  "authors": [
+   "C. J. Tudor"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "4a15f55c2be249babfc02357cf9ed0d0",
+  "title": "O Homem Que Era Quinta-Feira: Um Pesadelo",
+  "authors": [
+   "G. K. Chesterton"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-03-28",
+  "end": "2023-05-07",
+  "image": "https://m.media-amazon.com/images/I/51NVeb5FYhL.jpg"
+ },
+ {
+  "id": "2bceb10dd4238051b606cb9ffe95cb73",
+  "title": "O manifesto comunista",
+  "authors": [
+   "Karl Marx"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-11-17",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "c95192b717dd4856b45beb7537df9bc8",
+  "title": "O Mestre das Marionetes",
+  "authors": [
+   "Katerine Paterson"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "66bc38fb5c804fcfa29e30a695c1258b",
+  "title": "O mistério da estrela: Stardust",
+  "authors": [
+   "Neil Gaiman"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "5c3f7810cc7f4ba1bc55ea02e919a384",
+  "title": "O pequeno príncipe",
+  "authors": [
+   "Saint Exupéry"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "18eeb10dd423809895b6fa1b335c27f2",
+  "title": "O Peregrino",
+  "authors": [
+   "Jhon Bunyan"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-02-01",
+  "end": "2025-02-16",
+  "image": "https://m.media-amazon.com/images/I/A1nn1PDeEJL._SL1500_.jpg"
+ },
+ {
+  "id": "4b29ec05795f442d910f1eedab570ff9",
+  "title": "O que aconteceu com Annie",
+  "authors": [
+   "C. J. Tudor"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "23beb10dd42380e48d3cc6b7a67919f6",
+  "title": "O rebento do ódio",
+  "authors": [
+   "Wesley Barbosa"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-07-24",
+  "end": "2025-07-25",
+  "image": ""
+ },
+ {
+  "id": "305eb10dd4238032976ee5a7d6cfd214",
+  "title": "O sol é para todos",
+  "authors": [
+   "Harper Lee"
+  ],
+  "year": "2026",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2026-02-12",
+  "end": "2026-04-30",
+  "image": ""
+ },
+ {
+  "id": "64f7634f00f747d6bc6e9529b2d99e4a",
+  "title": "O sol é para todos",
+  "authors": [
+   "Harper Lee"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "20aeb10dd4238022b993d9c6d0697173",
+  "title": "Os Testamentos",
+  "authors": [
+   "Margaret Atwood"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Físico",
+   "Digítal"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "start": "2025-06-02",
+  "end": "2025-07-13",
+  "image": ""
+ },
+ {
+  "id": "c6c03ca023044a51bb86bd5c1cf958f5",
+  "title": "Outsider",
+  "authors": [
+   "Stephen King"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "c66da18ccfec442ca1bc9bc709c1e74a",
+  "title": "Pantera negra o jovem príncipe",
+  "authors": [
+   "Ronald L. Smith"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "80443477fdfb4a9690fc110e426c0698",
+  "title": "Peter E Os Catadores De Estrelas",
+  "authors": [
+   "Dave Barry"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "ddaf8c32e59d47e7b3e38ff0a9bb082e",
+  "title": "Poemas Para Jovens Inquietos",
+  "authors": [
+   "Sérgio Capparelli"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-07-23",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "5a4cb72d61ad496384a22fbc352f2c29",
+  "title": "Pão feito em casa",
+  "authors": [
+   "Rosana Rios"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "de505b7e22a14cb399aa7e27c251897a",
+  "title": "Quando me descobri negra",
+  "authors": [
+   "Bianca Santana"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2022-09-26",
+  "end": "2022-09-27",
+  "image": ""
+ },
+ {
+  "id": "9acfb4e0e7784802922f3d8b785f4ba0",
+  "title": "Refugiados",
+  "authors": [
+   "Alan Gratz"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "9b2a0fc707de4a86b20806b045b42ce5",
+  "title": "Rip Van Winkle",
+  "authors": [
+   "Washington Irving"
+  ],
+  "year": "2023",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2023-01-23",
+  "end": "2023-01-24",
+  "image": "https://m.media-amazon.com/images/I/41PN4Dz8QoL.jpg"
+ },
+ {
+  "id": "19deb10dd42380978fb4f6d5030eae16",
+  "title": "Roube como um artista: 10 dicas sobre criatividade",
+  "authors": [
+   "Austin Kleon"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-02-17",
+  "end": "2025-02-21",
+  "image": "https://m.media-amazon.com/images/I/71ey17QwvmL._SL1500_.jpg"
+ },
+ {
+  "id": "9f1a3ff001834e54a38bd7f52d79decc",
+  "title": "Sangue dourado",
+  "authors": [
+   "Namina Forna"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/P/B09GPNWZRH.01._SCLZZZZZZZ_SX500_.jpg"
+ },
+ {
+  "id": "7806c7c952e44cec83339c8494203b1d",
+  "title": "Sapiens: Uma Breve História da Humanidade",
+  "authors": [
+   "Yuval Harari"
+  ],
+  "year": "2022",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2022-12-11",
+  "end": "2023-01-22",
+  "image": "https://m.media-amazon.com/images/I/71-ghLb8qML.jpg"
+ },
+ {
+  "id": "27e74536f389433db958de69cf4c4e0c",
+  "title": "Senhor das moscas",
+  "authors": [
+   "Willian Golding"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "3130c80194f64e1eae4b50619afbfe95",
+  "title": "Sherlock: o ultimo adeus de Sherlock Holmes",
+  "authors": [
+   "Arthur Conan Doyle"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "1a2eb10dd42380b7be1ce21243c92317",
+  "title": "Triste Fim de Policarpo Quaresma",
+  "authors": [
+   "Lima Barreto"
+  ],
+  "year": "2025",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2025-02-20",
+  "end": "2025-04-03",
+  "image": "https://m.media-amazon.com/images/I/61a5IkLoAMS._SL1500_.jpg"
+ },
+ {
+  "id": "166eb10dd423806e8081ea14dc6dd61d",
+  "title": "Um conto de Natal",
+  "authors": [
+   "Charles Dickens"
+  ],
+  "year": "2024",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "2024-12-21",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/81ofLuX-8pL._SL1500_.jpg"
+ },
+ {
+  "id": "1b9c4371ee4144a5b61bda1d8a15d86a",
+  "title": "Um de nós está mentindo",
+  "authors": [
+   "Karen McManus"
+  ],
+  "year": "2021",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "dbd73320beb84a6d92a2a782ab33d02c",
+  "title": "Um de nós é o próximo",
+  "authors": [
+   "Karen McManus"
+  ],
+  "year": "",
+  "status": "Lido",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "105eb10dd423805998d0fa8dbec2214c",
+  "title": "Uma Vida com Propósitos: Para que Estou na Terra?",
+  "authors": [
+   "Rick Warren"
+  ],
+  "year": "2024",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2024-09-18",
+  "end": "",
+  "image": "https://m.media-amazon.com/images/I/51DkegGL5RL._AC_UF1000,1000_QL80_.jpg"
+ },
+ {
+  "id": "5832bed0253e4f549074eced6218f6f7",
+  "title": "Ventos de mudança",
+  "authors": [
+   "Beverly Jenkins"
+  ],
+  "year": "",
+  "status": "Não Lido",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "",
+  "end": "",
+  "image": ""
+ },
+ {
+  "id": "241eb10dd42380fa9c4acd5c6219408e",
+  "title": "Vidas secas",
+  "authors": [
+   "Graciliano Ramos"
+  ],
+  "year": "2025",
+  "status": "Inconcluso",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [],
+  "start": "2025-07-30",
+  "end": "",
+  "image": ""
+ }
+]
