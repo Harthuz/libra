@@ -1,16 +1,25 @@
 # Libra
 
-Registro pessoal de leituras para Android. Funciona offline, guarda os dados no próprio aparelho e permite fazer postagens com texto, foto, vídeo e áudio em cada livro.
+Registro pessoal de leituras para Android. Funciona offline e guarda os dados no próprio aparelho. Tem cronômetro e timer para as sessões de leitura, sequência (streak) da semana e postagens com texto, foto, vídeo e áudio em cada livro.
 
 <p>
   <img src="docs/screenshots/inicio.png" width="220" alt="Tela inicial">
-  <img src="docs/screenshots/acervo.png" width="220" alt="Acervo em galeria">
-  <img src="docs/screenshots/detalhe.png" width="220" alt="Ficha do livro">
+  <img src="docs/screenshots/timer.png" width="220" alt="Timer de leitura">
+  <img src="docs/screenshots/detalhe.png" width="220" alt="Ficha com tempo de leitura">
 </p>
 
 ## Funcionalidades
 
-- **Tela inicial**: mostra o livro que você está lendo, há quantos dias, e estatísticas (lidos, lidos no ano, na fila, média de dias por livro, inconclusos). Tem também os terminados recentemente, as últimas postagens e o botão para ver todos os livros.
+- **Tela inicial**: mostra o livro que você está lendo e há quantos dias, com o botão **Iniciar sessão de leitura**. Também tem:
+  - **Leitura da semana**: minutos lidos em cada dia (de segunda a domingo), sequência atual e maior sequência, dias lidos na semana, tempo e sessões na semana, tempo total registrado
+  - estatísticas gerais: lidos, lidos no ano, na fila, média de dias por livro, inconclusos
+  - terminados recentemente, últimas postagens e o botão para ver todos os livros
+- **Sessões de leitura**:
+  - **cronômetro** (conta para cima) ou **timer** (contagem regressiva de 10 a 90 min ou outro tempo), com pausar, continuar, salvar e descartar
+  - a tela fica acesa durante a sessão, e a sessão sobrevive se você fechar o app, com uma barra flutuante mostrando o tempo
+  - no fim do timer, o celular vibra e toca um aviso
+  - também dá para registrar sessões manualmente
+  - a ficha de cada livro mostra o tempo total, a quantidade de sessões e a média por sessão
 - **Acervo**: galeria ou lista, busca por título ou autor, filtros por status, ano, formato, estante e autor(a), e várias ordenações.
 - **Ficha do livro**: atalhos “Comecei a ler” e “Terminei”, que preenchem as datas sozinhos.
 - **Postagens**: em cada livro, com texto, fotos, vídeos e áudio, que pode ser anexado ou gravado na hora. As mídias ficam no IndexedDB do aparelho.
@@ -18,14 +27,14 @@ Registro pessoal de leituras para Android. Funciona offline, guarda os dados no 
 - **Backup**:
   - JSON com dados e postagens em texto
   - ZIP completo, com as mídias
-  - CSV no padrão do Notion, que também serve como material para IA
+  - CSV no padrão do Notion, com tempo de leitura e sessões, que também serve como material para IA
   - importação de qualquer um desses formatos, juntando ao acervo ou substituindo
 - **Compatível com o **Muv****: os dois apps usam o mesmo formato de backup e o mesmo núcleo de código.
 - Tema claro e escuro, que segue o sistema.
 
-| Lista | Filtros | Nova postagem | Ajustes | Escuro |
+| Sessão | Lista | Filtros | Nova postagem | Escuro |
 |---|---|---|---|---|
-| <img src="docs/screenshots/lista.png" width="160"> | <img src="docs/screenshots/filtros.png" width="160"> | <img src="docs/screenshots/postagem.png" width="160"> | <img src="docs/screenshots/ajustes.png" width="160"> | <img src="docs/screenshots/inicio-escuro.png" width="160"> |
+| <img src="docs/screenshots/sessao.png" width="160"> | <img src="docs/screenshots/lista.png" width="160"> | <img src="docs/screenshots/filtros.png" width="160"> | <img src="docs/screenshots/postagem.png" width="160"> | <img src="docs/screenshots/inicio-escuro.png" width="160"> |
 
 ## Instalação
 
@@ -79,6 +88,10 @@ No Windows (PowerShell), troque `export X=...` por `$env:X = "..."`.
 - O `android.jar` vem do Android SDK (pasta `platforms/android-34`). O `d8` fica em `build-tools`.
 - A chave de assinatura fica em `keys/` (`libra-key.pem` e `libra-cert.pem`). Se a pasta estiver vazia, o script cria uma chave nova, mas um APK com chave nova **não instala por cima** da versão atual. Guarde a chave fora do repositório.
 
+## Limitações
+
+- O aviso do timer só toca com o app aberto. Se o celular bloquear a tela ou você trocar de app, o tempo continua sendo contado corretamente, e o aviso aparece quando você voltar.
+
 ## Dados e privacidade
 
 - Tudo fica no aparelho: os registros no `localStorage` e as mídias no `IndexedDB`. Os dados só saem do aparelho quando você exporta.
@@ -97,6 +110,7 @@ No Windows (PowerShell), troque `export X=...` por `$env:X = "..."`.
     {
       "id": "…", "title": "…", "authors": ["…"], "year": "2026", "status": "Lendo",
       "start": "2026-09-26", "end": "", "types": ["Físico"], "shelves": ["Leituras"], "image": "https://…",
+      "sessions": [{ "id": "…", "at": "2026-12-11T13:50", "min": 25, "mode": "timer" }],
       "posts": [{ "id": "…", "at": "2026-12-11T13:40", "text": "…", "media": [{ "id": "…", "type": "image", "mime": "image/jpeg" }] }]
     }
   ]
@@ -104,3 +118,7 @@ No Windows (PowerShell), troque `export X=...` por `$env:X = "..."`.
 ```
 
 O backup completo (`.zip`) traz esse `backup.json` e as mídias em `media/<id>`. O Muv usa o mesmo formato, mas guarda a lista em `movies`.
+
+## Versões
+
+Veja o [CHANGELOG](CHANGELOG.md). Os APKs ficam em [Releases](../../releases).
