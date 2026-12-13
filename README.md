@@ -17,9 +17,9 @@ Acompanhe o que está lendo, cronometre suas sessões, mantenha a sequência da 
 
 <br>
 
-<img src="docs/screenshots/inicio.png" width="230" alt="Tela inicial com a semana de leitura">&nbsp;&nbsp;
-<img src="docs/screenshots/timer.png" width="230" alt="Timer de leitura">&nbsp;&nbsp;
-<img src="docs/screenshots/detalhe.png" width="230" alt="Ficha com tempo de leitura">
+<img src="docs/screens/inicio.png" width="230" alt="Tela inicial com a semana de leitura">&nbsp;&nbsp;
+<img src="docs/screens/timer.png" width="230" alt="Timer de leitura">&nbsp;&nbsp;
+<img src="docs/screens/detalhe.png" width="230" alt="Ficha com tempo de leitura">
 
 </div>
 
@@ -74,9 +74,11 @@ Tudo fica no aparelho. Você pode exportar em **JSON**, num **ZIP com as mídias
 
 ## 📱 Telas
 
+<sub>Prints com dados de exemplo.</sub>
+
 | Sessão | Lista | Filtros | Nova postagem | Escuro |
 |:---:|:---:|:---:|:---:|:---:|
-| <img src="docs/screenshots/sessao.png" width="150"> | <img src="docs/screenshots/lista.png" width="150"> | <img src="docs/screenshots/filtros.png" width="150"> | <img src="docs/screenshots/postagem.png" width="150"> | <img src="docs/screenshots/inicio-escuro.png" width="150"> |
+| <img src="docs/screens/sessao.png" width="150"> | <img src="docs/screens/lista.png" width="150"> | <img src="docs/screens/filtros.png" width="150"> | <img src="docs/screens/postagem.png" width="150"> | <img src="docs/screens/inicio-escuro.png" width="150"> |
 
 ## 🚀 Instalação
 
@@ -108,10 +110,13 @@ Tudo fica no aparelho. Você pode exportar em **JSON**, num **ZIP com as mídias
 # versão web (abre em qualquer navegador)
 python scripts/build.py
 
-# versão web + APK assinado
+# versão web + APK com os seus dados (data/seed.json), para uso próprio
 export ANDROID_JAR=/caminho/android-34/android.jar
 export D8=/caminho/build-tools/34.0.0/d8      # ou: export DX_JAR=/caminho/dx.jar
 python scripts/build.py --apk
+
+# APK sem dados pessoais, para publicar em Releases
+python scripts/build.py --apk --release
 ```
 
 No Windows (PowerShell), use `$env:ANDROID_JAR = "..."`. O resultado fica em `dist/`.
@@ -134,10 +139,10 @@ libra/
 │   │   ├── core.js        navegação, postagens, mídia, ZIP, CSV
 │   │   └── shell.js       abas, acervo, ficha, formulário, ajustes
 │   └── libra.js           campos, tela inicial, sessões, semana, capas
-├── data/seed.json         acervo inicial (só na primeira abertura)
+├── data/demo.json         dados de exemplo (prints) · seed.json pessoal fica fora do Git
 ├── android/               WebView nativo, ponte de rede e arquivos, migração
 ├── scripts/               build.py · package_apk.py · sign_v2.py
-├── docs/screenshots/
+├── docs/screens/
 ├── dist/                  gerado (fora do Git)
 └── keys/                  chave de assinatura (fora do Git)
 ```

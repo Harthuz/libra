@@ -1,0 +1,285 @@
+[
+ {
+  "id": "demo-1",
+  "title": "Ensaio sobre a cegueira",
+  "authors": [
+   "José Saramago"
+  ],
+  "status": "Lendo",
+  "year": "2026",
+  "start": "2026-11-20",
+  "end": "",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": [
+   {
+    "id": "ds0",
+    "at": "2026-12-07T21:30",
+    "min": 35,
+    "mode": "timer"
+   },
+   {
+    "id": "ds1",
+    "at": "2026-12-08T22:00",
+    "min": 20,
+    "mode": "stop"
+   },
+   {
+    "id": "ds2",
+    "at": "2026-12-09T07:15",
+    "min": 15,
+    "mode": "timer"
+   },
+   {
+    "id": "ds3",
+    "at": "2026-12-10T21:40",
+    "min": 45,
+    "mode": "stop"
+   },
+   {
+    "id": "ds4",
+    "at": "2026-12-11T22:10",
+    "min": 30,
+    "mode": "timer"
+   },
+   {
+    "id": "ds5",
+    "at": "2026-12-12T20:30",
+    "min": 25,
+    "mode": "timer"
+   },
+   {
+    "id": "ds6",
+    "at": "2026-12-01T21:00",
+    "min": 30,
+    "mode": "manual"
+   }
+  ]
+ },
+ {
+  "id": "demo-2",
+  "title": "Dom Casmurro",
+  "authors": [
+   "Machado de Assis"
+  ],
+  "status": "Lido",
+  "year": "2026",
+  "start": "2026-10-02",
+  "end": "2026-10-19",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-3",
+  "title": "A Hora da Estrela",
+  "authors": [
+   "Clarice Lispector"
+  ],
+  "status": "Lido",
+  "year": "2026",
+  "start": "2026-09-10",
+  "end": "2026-09-16",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-4",
+  "title": "Cem Anos de Solidão",
+  "authors": [
+   "Gabriel García Márquez"
+  ],
+  "status": "Lido",
+  "year": "2026",
+  "start": "2026-07-01",
+  "end": "2026-08-12",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-5",
+  "title": "O Hobbit",
+  "authors": [
+   "J. R. R. Tolkien"
+  ],
+  "status": "Lido",
+  "year": "2025",
+  "start": "2025-12-01",
+  "end": "2025-12-28",
+  "types": [
+   "Digítal"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-6",
+  "title": "Orgulho e Preconceito",
+  "authors": [
+   "Jane Austen"
+  ],
+  "status": "Lido",
+  "year": "2025",
+  "start": "2025-10-05",
+  "end": "2025-11-02",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-7",
+  "title": "Memórias Póstumas de Brás Cubas",
+  "authors": [
+   "Machado de Assis"
+  ],
+  "status": "Inconcluso",
+  "year": "2025",
+  "start": "2025-08-01",
+  "end": "",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-8",
+  "title": "Crime e Castigo",
+  "authors": [
+   "Fiódor Dostoiévski"
+  ],
+  "status": "Não Lido",
+  "year": "",
+  "start": "",
+  "end": "",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-9",
+  "title": "O Pequeno Príncipe",
+  "authors": [
+   "Antoine de Saint-Exupéry"
+  ],
+  "status": "Lido",
+  "year": "2025",
+  "start": "2025-06-01",
+  "end": "2025-06-03",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-10",
+  "title": "1984",
+  "authors": [
+   "George Orwell"
+  ],
+  "status": "Lido",
+  "year": "2024",
+  "start": "2024-03-02",
+  "end": "2024-03-20",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-11",
+  "title": "Grande Sertão: Veredas",
+  "authors": [
+   "João Guimarães Rosa"
+  ],
+  "status": "Não Lido",
+  "year": "",
+  "start": "",
+  "end": "",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ },
+ {
+  "id": "demo-12",
+  "title": "Vidas Secas",
+  "authors": [
+   "Graciliano Ramos"
+  ],
+  "status": "Lido",
+  "year": "2024",
+  "start": "2024-01-10",
+  "end": "2024-01-18",
+  "types": [
+   "Físico"
+  ],
+  "shelves": [
+   "Leituras"
+  ],
+  "image": "",
+  "posts": [],
+  "sessions": []
+ }
+]

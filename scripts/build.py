@@ -2,7 +2,10 @@
 """Gera o app Libra.
 
     python scripts/build.py          # só o HTML  -> dist/libra.html
-    python scripts/build.py --apk    # HTML + APK -> dist/Libra.apk
+    python scripts/build.py --apk              # HTML + APK com seus dados (data/seed.json)
+    python scripts/build.py --apk --release    # sem dados pessoais: use para releases
+    python scripts/build.py --demo             # dados de exemplo, para prints
+    # saída em dist/Libra.apk
 
 Para o APK:
     ANDROID_JAR  caminho do android.jar (plataforma 34 do Android SDK)
@@ -24,12 +27,25 @@ APP = {
     "extra_css": ""
 }
 
+def load_seed():
+    """Dados que o app carrega na primeira abertura.
+    data/seed.json   -> seus dados pessoais (fora do Git)
+    --release        -> app vazio, para publicar
+    --demo           -> data/demo.json, dados de exemplo (prints)"""
+    if "--demo" in sys.argv:
+        return json.loads((ROOT / "data" / "demo.json").read_text(encoding="utf-8"))
+    f = ROOT / "data" / "seed.json"
+    if "--release" in sys.argv or not f.exists():
+        return []
+    print("Usando dados pessoais de data/seed.json (não publique este APK).")
+    return json.loads(f.read_text(encoding="utf-8"))
+
 def build_html():
     src = ROOT / "src"
     css = (src / "core" / "core.css").read_text(encoding="utf-8") + APP["extra_css"]
     js = "\n".join((src / p).read_text(encoding="utf-8") for p in ("core/core.js", "core/shell.js", APP["id"] + ".js"))
     assert "</script" not in js.lower()
-    seed = json.loads((ROOT / "data" / "seed.json").read_text(encoding="utf-8"))
+    seed = load_seed()
     html = f"""<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
