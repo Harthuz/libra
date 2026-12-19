@@ -9,7 +9,7 @@
 Acompanhe o que está lendo, cronometre suas sessões, mantenha a sequência da semana e guarde anotações em texto, foto, vídeo e áudio.
 
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-3f4a3c?style=flat-square&logo=android&logoColor=white)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-2.1.0-3f4a3c?style=flat-square)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.2.0-3f4a3c?style=flat-square)
 ![Offline](https://img.shields.io/badge/funciona-offline-5f7a5c?style=flat-square)
 ![Capas](https://img.shields.io/badge/capas-Google%20Books-b48a3c?style=flat-square)
 
@@ -86,16 +86,26 @@ Tudo fica no aparelho. Você pode exportar em **JSON**, num **ZIP com as mídias
 2. Abra o arquivo no celular e permita **instalar apps desconhecidos**.
 3. Pronto. Para medir o tempo de leitura, toque em **Iniciar sessão de leitura** na tela inicial.
 
-> [!TIP]
-> Para atualizar, instale o APK novo **por cima** do antigo. Desinstalar apaga os dados do aparelho.
+> [!WARNING]
+> A versão 2.2.0 foi assinada com uma nova chave. Antes de desinstalar a versão anterior, use **Ajustes → Exportar backup completo**. Confira o ZIP e guarde uma cópia fora do app. Após instalar, use **Ajustes → Importar** e selecione o ZIP.
 
 > [!NOTE]
 > O aviso do timer só toca com o app aberto. Se a tela bloquear ou você trocar de app, o tempo continua sendo contado certo, e o aviso aparece quando você voltar.
 
+## Sincronização pela VPN
+
+Em **Ajustes → Sincronizar**, informe o IPv4 do computador na VPN e a porta `8788`. Toque em **Sincronizar agora**. O app mostra o horário do último envio e avisa quando houver alterações pendentes.
+
+- O celular envia o conteúdo do backup JSON para o PostgreSQL. O servidor devolve somente o estado da gravação e os metadados necessários para detectar conflitos.
+- Um acervo vazio bloqueia o envio tanto no app quanto no servidor. Se a instalação ainda não conhece a cópia remota, o app pede confirmação antes de substituí-la. Também há confirmação quando o acervo diminui.
+- Cada gravação substitui a cópia anterior. Para restaurar dados e arquivos de mídia no aparelho, use o backup ZIP. A sincronização não baixa dados.
+
+Veja o [guia do serviço e as consultas SQL](sync/README.md).
+
 ## 🔒 Privacidade
 
-- Os registros ficam no `localStorage` e as mídias no `IndexedDB` do próprio aparelho. Não há conta nem servidor.
-- A internet só é usada para buscar capas no Google Books e carregá-las.
+- Os registros ficam no `localStorage` e as mídias no `IndexedDB` do próprio aparelho. O app funciona offline e o envio para seu servidor é opcional.
+- O app também usa a internet para buscar capas no Google Books e carregá-las.
 
 ## 🛠 Como gerar
 

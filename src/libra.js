@@ -192,7 +192,7 @@ document.head.insertAdjacentHTML('beforeend',`<style>
 setTimeout(()=>Sess.bar(),0);
 
 const SEED=JSON.parse(document.getElementById('seed').textContent);
-App.init({id:'libra',collection:'books',otherCollection:'movies',otherApp:'Muv',otherNounPl:'filmes',storageKey:'minha_biblioteca_leituras_v1',version:'2.1',
+App.init({id:'libra',collection:'books',otherCollection:'movies',otherApp:'Muv',otherNounPl:'filmes',storageKey:'minha_biblioteca_leituras_v1',version:'2.2.0',
   title:'Libra',libLabel:'Livros',noun:'livro',Noun:'Livro',nounPl:'livros',searchPlaceholder:'Título ou autor…',
   libIcon:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg>',
   normal,seed:()=>SEED.map(normal),legacy,mkey,card,row,homeHTML,heroHTML,fichaHTML,actions,formHTML,fill,read,toCSV,fromCSV,fill_covers,
