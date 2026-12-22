@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.3.0 — 2026-12-22
+- Visual novo, no estilo e-reader: fundo branco como papel (preto puro no modo escuro), títulos em serifa, capas retas com lombada e selos de **Lendo** e **Lido** na biblioteca.
+- Tela inicial com **Continuar lendo** em destaque e os botões **Ler agora** e **Marcar leitura**. Os outros livros em leitura aparecem num carrossel de capas.
+- Nova aba **Calendário**: mês a mês, cada dia é colorido pelo tempo lido, com resumo do mês e os livros lidos nele. Toque num dia para ver os registros, excluir um deles ou adicionar outro.
+- **Registrar leitura sem o timer**: escolha o livro e o dia e, se quiser, informe os minutos. Um dia marcado sem tempo conta para a sequência e para os dias lidos, mas não soma minutos.
+- Os registros sem tempo aparecem como “lido” na ficha e saem no CSV como `· lido`. O formato do backup continua compatível.
+
 ## v2.2.0 — 2026-12-19
 
 **Antes de atualizar** — A assinatura mudou. Exporte o backup completo em ZIP, confira o arquivo e guarde-o fora do app antes de desinstalar. Instale a versão nova e importe o ZIP em Ajustes.

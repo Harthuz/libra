@@ -9,7 +9,7 @@
 Acompanhe o que está lendo, cronometre suas sessões, mantenha a sequência da semana e guarde anotações em texto, foto, vídeo e áudio.
 
 ![Android 7+](https://img.shields.io/badge/Android-7%2B-3f4a3c?style=flat-square&logo=android&logoColor=white)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-2.2.0-3f4a3c?style=flat-square)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-2.3.0-3f4a3c?style=flat-square)
 ![Offline](https://img.shields.io/badge/funciona-offline-5f7a5c?style=flat-square)
 ![Capas](https://img.shields.io/badge/capas-Google%20Books-b48a3c?style=flat-square)
 
@@ -45,8 +45,8 @@ Escolha **cronômetro** ou **timer** (de 10 a 90 min ou outro tempo). A tela fic
 <tr>
 <td valign="top">
 
-### 🔥 Semana de leitura
-Minutos lidos em cada dia da semana, **sequência atual** e **maior sequência**, dias lidos, tempo e sessões na semana.
+### 🔥 Semana e calendário
+Minutos lidos em cada dia da semana, **sequência atual** e **maior sequência**, e um **calendário** mês a mês. Dá para **marcar que leu** num dia sem usar o timer, com ou sem o tempo.
 
 </td>
 <td valign="top">

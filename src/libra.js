@@ -5,7 +5,7 @@ const readArr=x=>{if(Array.isArray(x))return x;if(!x)return[];try{const v=JSON.p
 const tidy=x=>String(x||'').replace(/<[^>]*>/g,'').trim();
 function imageFrom(raw){for(const x of readArr(raw)){if(typeof x!=='string')continue;if(/^https?:/.test(x))return x;if(x.startsWith('file://')){try{const o=JSON.parse(decodeURIComponent(x.slice(7)));if(o.source&&/^https?:/.test(o.source))return o.source}catch{}}}return''}
 function normal(x){return{id:x.id||x.url||C.uid('b'),title:tidy(x.title??x.Name),authors:readArr(x.authors??x['Autor(a)']).map(String),year:String(x.year??x['Ano de Leitura']??''),start:x.start??x['date:Início/Término:start']??'',end:x.end??x['date:Início/Término:end']??'',
-  status:x.status??x.Status??'',types:readArr(x.types??x.Tipo),shelves:readArr(x.shelves??x.Estante),image:x.image??imageFrom(x.Image),posts:Array.isArray(x.posts)?x.posts:[],sessions:Array.isArray(x.sessions)?x.sessions.filter(z=>z&&z.at&&z.min>0):[],added:x.added||''}}
+  status:x.status??x.Status??'',types:readArr(x.types??x.Tipo),shelves:readArr(x.shelves??x.Estante),image:x.image??imageFrom(x.Image),posts:Array.isArray(x.posts)?x.posts:[],sessions:Array.isArray(x.sessions)?x.sessions.filter(z=>z&&z.at&&(z.min>0||z.mode==='mark')):[],added:x.added||''}}
 const yearLabel=y=>{const s=String(y||'');return/^\d{8}$/.test(s)?s.slice(0,4)+'–'+s.slice(4):s};
 const yearKey=y=>{const m=String(y||'').match(/\d{4}/g);return m?+m[m.length-1]:0};
 const typeLabel=t=>t==='Digítal'?'Digital':t;
@@ -37,26 +37,29 @@ function read(old){const title=$('f_title').value.trim();if(!title){C.toast('Inf
   return{...(old||{}),title,authors:arr($('f_auth').value),status:document.querySelector('[name=f_status]:checked')?.value||'',start,end,year,types:[...document.querySelectorAll('[name=f_types]:checked')].map(x=>x.value),shelves:arr($('f_shelf').value),image:$('f_img').value.trim()}}
 
 /* ---------- telas ---------- */
-function card(b){return`<article class="card" data-open="${esc(b.id)}">${cover(b)}<h4>${esc(b.title)}</h4><div class="by">${esc(b.authors.join(', ')||'—')}</div><div class="meta2"><span class="st">${dot(b.status)}${esc(b.status||'Sem status')}</span><span class="st">${esc(yearLabel(b.year))}</span></div></article>`}
+const badge=b=>b.status==='Lendo'?'<span class="badge reading">Lendo</span>':b.status==='Lido'?`<span class="badge done">${I.check}</span>`:'';
+function card(b){return`<article class="card" data-open="${esc(b.id)}"><div class="cwrap">${cover(b)}${badge(b)}</div><h4>${esc(b.title)}</h4><div class="by">${esc(b.authors.join(', ')||'—')}</div></article>`}
 function row(b){return`<div class="li" data-open="${esc(b.id)}">${cover(b,'thumb')}<div style="min-width:0"><div class="tt">${esc(b.title)}</div><div class="sm">${esc(b.authors.join(', ')||'—')}</div></div><div class="r"><div class="st">${dot(b.status)}${esc(b.status||'—')}</div><div>${esc(yearLabel(b.year))}</div></div></div>`}
 function homeHTML(items){const td=C.todayISO(),yr=td.slice(0,4);
   const reading=items.filter(b=>b.status==='Lendo').sort((a,c)=>String(c.start).localeCompare(String(a.start)));const cur=reading[0];
   const done=items.filter(b=>b.status==='Lido').sort((a,c)=>String(c.end||c.year).localeCompare(String(a.end||a.year)));
-  let h;if(cur){const d=days(cur);const lp=[...(cur.posts||[])].sort((a,c)=>String(c.at).localeCompare(String(a.at)))[0];
-    h=`<div class="hero" data-open="${esc(cur.id)}">${cover(cur)}<div style="min-width:0"><div class="lbl">Lendo agora</div><h2>${esc(cur.title)}</h2><div class="by">${esc(cur.authors.join(', '))}</div>
-      ${d!=null?`<div class="big">${d}<small>${d===1?'dia':'dias'} de leitura</small></div><div class="by" style="margin-top:4px">desde ${esc(C.longDate(cur.start.slice(0,10)))}</div>`:`<div class="by" style="margin-top:12px">Sem data de início — edite para contar os dias.</div>`}
-      ${lp&&lp.text?`<div class="snip">${esc(lp.text)}</div>`:''}</div></div>`}
-  else if(done[0]){const b=done[0];h=`<div class="hero" data-open="${esc(b.id)}">${cover(b)}<div style="min-width:0"><div class="lbl">Último lido</div><h2>${esc(b.title)}</h2><div class="by">${esc(b.authors.join(', '))}</div>${b.end?`<div class="by" style="margin-top:10px">terminado em ${esc(C.dateLabel(b.end))}</div>`:''}<div class="by" style="margin-top:12px">Nenhum livro em leitura agora.</div></div></div>`}
-  else h=`<div class="hero hero-empty"><div><p style="font:500 19px var(--serif);margin:0 0 6px;color:var(--text)">Nenhum livro ainda</p>Toque em + para começar.</div></div>`;
-  h+=`<button class="expand" style="margin-top:12px" data-sess="${cur?esc(cur.id):''}"><span>${Sess.running()?'Sessão de leitura em andamento':'Iniciar sessão de leitura'}<small>${Sess.running()?'toque para ver o cronômetro':'cronômetro ou timer'}</small></span>${TIMER_ICON}</button>`;
-  h+=weekHTML(items);
-  if(reading.length>1)h+=`<div class="sec"><div class="sec-h"><h3>Também lendo</h3></div><div class="rowlist">${reading.slice(1).map(b=>`<div class="rowi" data-open="${esc(b.id)}">${cover(b,'thumb')}<div class="what"><b>${esc(b.title)}</b><small>${esc(b.authors.join(', '))}</small></div><span class="pill">${days(b)!=null?days(b)+' dias':''}</span></div>`).join('')}</div></div>`;
+  const ds=dayStats(items),tdS=ds.get(td);let h;
+  if(cur){const d=days(cur),t=totalMin(cur),run=Sess.running(),id=esc(cur.id);
+    h=`<div class="kcur"><div data-open="${id}">${cover(cur)}</div><div style="min-width:0"><div class="lbl">Continuar lendo</div><h2 data-open="${id}">${esc(cur.title)}</h2><div class="by">${esc(cur.authors.join(', '))}</div>
+      <div class="kmeta">${d!=null?`<span><b>${d}</b> ${d===1?'dia':'dias'} de leitura</span>`:'<span>sem data de início</span>'}${t?`<span><b>${fmtMin(t)}</b> registrados</span>`:''}</div>
+      <div class="kbtns"><button class="btn primary" data-sess="${id}">${TIMER_ICON}${run?'Ver sessão':'Ler agora'}</button><button class="btn" data-log="${id}">${I.check}Marcar leitura</button></div></div></div>`}
+  else if(done[0]){const b=done[0];h=`<div class="kcur"><div data-open="${esc(b.id)}">${cover(b)}</div><div style="min-width:0"><div class="lbl">Último lido</div><h2 data-open="${esc(b.id)}">${esc(b.title)}</h2><div class="by">${esc(b.authors.join(', '))}</div>
+      <div class="kmeta">${b.end?`<span>terminado em <b>${esc(C.dateLabel(b.end))}</b></span>`:''}<span>nenhum livro em leitura</span></div><div class="kbtns"><button class="btn primary" data-go="lib">Escolher o próximo</button></div></div></div>`}
+  else h=`<div class="kempty"><p>Sua biblioteca está vazia</p>Toque em + para adicionar um livro.</div>`;
+  if(items.length)h+=`<button class="ktoday ${tdS?'on':''}" ${tdS?`data-cal-day="${td}"`:`data-log="${cur?esc(cur.id):''}"`}><span class="tk">${I.check}</span><span>${tdS?`Você leu hoje${tdS.min?` · <b>${fmtMin(tdS.min)}</b>`:''}`:'<b>Leu hoje?</b> Marque mesmo sem o timer'}<br><small>${tdS?'toque para ver ou adicionar':'com ou sem o tempo de leitura'}</small></span><span class="chev">${I.chev}</span></button>`;
+  h+=weekHTML(items,ds);
+  if(reading.length>1)h+=`<div class="sec"><div class="sec-h"><h3>Também lendo</h3></div><div class="hscroll">${reading.slice(1).map(b=>`<div class="mini" data-open="${esc(b.id)}">${cover(b)}<b>${esc(b.title)}</b><small>${days(b)!=null?days(b)+' dias':esc(b.authors[0]||'')}</small></div>`).join('')}</div></div>`;
   const span=done.map(days).filter(x=>x!=null&&x>=0),avg=span.length?Math.round(span.reduce((s,x)=>s+x,0)/span.length):null;
   const st=[[done.length,'lidos'],[done.filter(b=>String(b.year).endsWith(yr)||String(b.end).startsWith(yr)).length,'lidos em '+yr],[reading.length,'lendo'],[items.filter(b=>b.status==='Não Lido').length,'na fila'],[avg!=null?avg+'d':'—','média por livro'],[items.filter(b=>b.status==='Inconcluso').length,'inconclusos']];
   h+=`<div class="sec"><div class="sec-h"><h3>Estatísticas</h3></div><div class="statgrid">${st.map(([v,k])=>`<div class="statc"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div></div>`;
   const recent=done.filter(b=>b.end).slice(0,10);if(recent.length)h+=`<div class="sec"><div class="sec-h"><h3>Terminados recentemente</h3></div><div class="hscroll">${recent.map(b=>`<div class="mini" data-open="${esc(b.id)}">${cover(b)}<b>${esc(b.title)}</b><small>${C.dateLabel(b.end)}</small></div>`).join('')}</div></div>`;
   const ps=C.allPosts(items).slice(0,3);if(ps.length)h+=`<div class="sec"><div class="sec-h"><h3>Postagens recentes</h3></div>${ps.map(({p,it})=>`<div data-open="${esc(it.id)}" data-tab="posts">${C.postCard(p,it)}</div>`).join('')}</div>`;
-  h+=`<button class="expand" data-go="lib"><span>Ver todos os livros<small>${items.length} no acervo</small></span>${I.chev}</button>`;return h}
+  h+=`<button class="expand" data-go="lib"><span>Ver toda a biblioteca<small>${items.length} ${items.length===1?'livro':'livros'}</small></span>${I.chev}</button>`;return h}
 function heroHTML(b){const u=C.safeUrl(b.image),d=days(b);
   return`<div class="dhero">${u?`<div class="bgimg" style="background-image:url('${esc(u)}')"></div>`:''}<div class="dtop">${cover(b)}<div style="min-width:0"><h1>${esc(b.title)}</h1><div class="sub">${esc(b.authors.join(', ')||'Autor não informado')}</div>
    <div class="st" style="margin-top:10px;font-size:12px">${dot(b.status)}${esc(b.status||'Sem status')}${b.year?' · '+esc(yearLabel(b.year)):''}</div>
@@ -68,11 +71,12 @@ function actions(b){const api=App.api,a=[];const td=C.todayISO();
   if(b.status==='Lendo')a.push({label:'Terminei',icon:I.check,run(){b.status='Lido';b.end=td;b.year=td.slice(0,4);api.save();api.render();api.refreshDetail();C.toast('Parabéns! Leitura concluída.')}});
   if(b.status==='Não Lido'||b.status==='Inconcluso'||!b.status)a.push({label:'Comecei a ler',icon:I.play,primary:true,run(){b.status='Lendo';b.start=td;b.end='';b.year=td.slice(0,4);api.save();api.render();api.refreshDetail();C.toast('Boa leitura!')}});
   a.push({label:'Ler agora',icon:TIMER_ICON,primary:b.status==='Lendo',run(){Sess.open(b.id)}});
+  a.push({label:'Marcar leitura',icon:I.check,run(){Sess.log({bookId:b.id})}});
   a.push({label:'Postar',icon:I.edit,run(){C.composer(b,null,()=>{api.save();api.openDetail(b.id,'posts');api.render()})}});
   a.push({label:'Editar',run(){api.openForm(b)}});return a}
 
 /* ---------- CSV ---------- */
-function toCSV(items){return[['Título','Autor(a)','Ano de Leitura','Status','Tipo','Estante','Início','Término','Dias de leitura','Tempo de leitura (min)','Sessões','Capa','Postagens'],...items.map(b=>[b.title,b.authors,yearLabel(b.year),b.status,b.types.map(typeLabel),b.shelves,C.notionDate(b.start),C.notionDate(b.end),days(b)??'',totalMin(b)||'',b.sessions.slice().sort((x,y)=>x.at.localeCompare(y.at)).map(z=>`${z.at.replace('T',' ')} · ${z.min} min`).join('\n'),b.image,
+function toCSV(items){return[['Título','Autor(a)','Ano de Leitura','Status','Tipo','Estante','Início','Término','Dias de leitura','Tempo de leitura (min)','Sessões','Capa','Postagens'],...items.map(b=>[b.title,b.authors,yearLabel(b.year),b.status,b.types.map(typeLabel),b.shelves,C.notionDate(b.start),C.notionDate(b.end),days(b)??'',totalMin(b)||'',b.sessions.slice().sort((x,y)=>x.at.localeCompare(y.at)).map(z=>`${z.at.replace('T',' ')} · ${z.min?z.min+' min':'lido'}`).join('\n'),b.image,
   (b.posts||[]).slice().sort((x,y)=>String(x.at).localeCompare(String(y.at))).map(p=>`[${p.at.replace('T',' ')}] ${p.text||''}`).join('\n')])]}
 function fromCSV(rows){if(rows.length<2)throw Error('CSV vazio');const h=rows[0].map(x=>x.trim().toLowerCase());const col=(...n)=>{for(const x of n){const i=h.indexOf(x.toLowerCase());if(i>=0)return i}return-1};
   const K={title:col('Título','Name','Nome'),auth:col('Autor(a)','Autor','Autores'),year:col('Ano de Leitura','Ano'),status:col('Status'),type:col('Tipo','Formato'),shelf:col('Estante'),range:col('Início/Término'),start:col('Início'),end:col('Término'),img:col('Capa','Image'),posts:col('Postagens'),sess:col('Sessões')};
@@ -81,7 +85,7 @@ function fromCSV(rows){if(rows.length<2)throw Error('CSV vazio');const h=rows[0]
     const posts=g('posts')?g('posts').split('\n').map(l=>{const m=l.match(/^\[(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2})\]\s?(.*)$/);return m?{id:C.uid('p'),at:m[1].replace(' ','T'),text:m[2],media:[]}:null}).filter(Boolean):[];
     const st=g('status');return{title:g('title'),authors:arr(g('auth')),year:g('year').replace(/^(\d{4})[–-](\d{4})$/,'$1$2'),status:STATUSES.find(s=>s.toLowerCase()===st.toLowerCase())||st,types:arr(g('type')).map(t=>t==='Digital'?'Digítal':t),shelves:arr(g('shelf')),
       start:C.parseDate(g('start')||rg[0]),end:C.parseDate(g('end')||rg[1]||''),image:g('img'),posts,
-      sessions:g('sess')?g('sess').split('\n').map(l=>{const m=l.match(/^(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2})\s*·\s*(\d+)\s*min/);return m?{id:C.uid('s'),at:m[1].replace(' ','T'),min:+m[2]}:null}).filter(Boolean):[]}}).filter(Boolean)}
+      sessions:g('sess')?g('sess').split('\n').map(l=>{const m=l.match(/^(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2})\s*·\s*(?:(\d+)\s*min|lido)/);return m?{id:C.uid('s'),at:m[1].replace(' ','T'),min:m[2]?+m[2]:0,mode:m[2]?'manual':'mark'}:null}).filter(Boolean):[]}}).filter(Boolean)}
 function legacy(o){if(o&&Array.isArray(o.books))return o.books;return null}
 const mkey=b=>C.norm(b.title)+'|'+C.norm(b.authors[0]||'');
 
@@ -100,24 +104,26 @@ const totalMin=b=>(b.sessions||[]).reduce((s,z)=>s+(+z.min||0),0);
 const fmtMin=m=>m<60?m+' min':Math.floor(m/60)+'h'+(m%60?C.pad(m%60):'');
 const fmtClock=ms=>{const t=Math.max(0,Math.round(ms/1000)),h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return(h?h+':'+C.pad(m):m)+':'+C.pad(s)};
 const isoDay=d=>`${d.getFullYear()}-${C.pad(d.getMonth()+1)}-${C.pad(d.getDate())}`;
-function dayMinutes(items){const m=new Map();for(const b of items)for(const z of b.sessions||[]){const k=z.at.slice(0,10);m.set(k,(m.get(k)||0)+(+z.min||0))}return m}
-function streaks(dm){const days=[...dm.keys()].filter(k=>dm.get(k)>0).sort();let best=0,run=0,prev=null;
+const modeLabel=z=>z.mode==='timer'?'timer':z.mode==='stop'?'cronômetro':z.mode==='mark'?'marcado sem tempo':'manual';
+/* dia -> {min, n (registros), books: Map(id -> min)}; um dia com registro conta como dia lido, mesmo sem tempo */
+function dayStats(items){const m=new Map();for(const b of items)for(const z of b.sessions||[]){const k=z.at.slice(0,10);let d=m.get(k);if(!d)m.set(k,d={min:0,n:0,books:new Map()});const mn=+z.min||0;d.min+=mn;d.n++;d.books.set(b.id,(d.books.get(b.id)||0)+mn)}return m}
+function streaks(ds){const days=[...ds.keys()].sort();let best=0,run=0,prev=null;
   for(const d of days){run=prev&&C.daysBetween(prev,d)===1?run+1:1;best=Math.max(best,run);prev=d}
-  const td=C.todayISO();let cur=0;let d=new Date(td+'T12:00');if(!(dm.get(td)>0))d.setDate(d.getDate()-1);
-  while(dm.get(isoDay(d))>0){cur++;d.setDate(d.getDate()-1)}return{cur,best,readToday:dm.get(td)>0}}
-function weekHTML(items){const dm=dayMinutes(items),td=C.todayISO(),now=new Date(td+'T12:00');const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
-  const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=isoDay(d);return{k,min:dm.get(k)||0,lbl:['seg','ter','qua','qui','sex','sáb','dom'][i],future:k>td,today:k===td}});
-  const max=Math.max(30,...days.map(d=>d.min)),wk=days.reduce((s,d)=>s+d.min,0),read=days.filter(d=>d.min>0).length,st=streaks(dm);
+  const td=C.todayISO();let cur=0;let d=new Date(td+'T12:00');if(!ds.has(td))d.setDate(d.getDate()-1);
+  while(ds.has(isoDay(d))){cur++;d.setDate(d.getDate()-1)}return{cur,best,readToday:ds.has(td)}}
+function weekHTML(items,ds=dayStats(items)){const td=C.todayISO(),now=new Date(td+'T12:00');const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
+  const days=[...Array(7)].map((_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const k=isoDay(d);return{k,min:ds.get(k)?.min||0,read:ds.has(k),lbl:['seg','ter','qua','qui','sex','sáb','dom'][i],future:k>td,today:k===td}});
+  const max=Math.max(30,...days.map(d=>d.min)),wk=days.reduce((s,d)=>s+d.min,0),read=days.filter(d=>d.read).length,st=streaks(ds);
   const sessWk=items.reduce((s,b)=>s+(b.sessions||[]).filter(z=>z.at.slice(0,10)>=days[0].k&&z.at.slice(0,10)<=days[6].k).length,0);
   const total=items.reduce((s,b)=>s+totalMin(b),0);
-  return`<div class="sec"><div class="sec-h"><h3>Leitura da semana</h3>${st.cur?`<span class="pill hot">${st.cur} ${st.cur===1?'dia seguido':'dias seguidos'}</span>`:''}</div>
-   <div class="week">${days.map(d=>`<div class="wd ${d.today?'today':''} ${d.future?'future':''}"><div class="wbar"><i style="height:${d.min?Math.max(8,Math.round(d.min/max*100)):0}%"></i></div><span class="wdot ${d.min?'on':''}"></span><small>${d.lbl}</small><b>${d.min?fmtMin(d.min):''}</b></div>`).join('')}</div>
+  return`<div class="sec"><div class="sec-h"><h3>Leitura da semana</h3><span>${st.cur?`<span class="pill hot">${st.cur} ${st.cur===1?'dia seguido':'dias seguidos'}</span> `:''}<button class="linkbtn" data-go="cal">Calendário ›</button></span></div>
+   <div class="week">${days.map(d=>`<div class="wd ${d.today?'today':''} ${d.future?'future':''}" ${d.future?'':`data-cal-day="${d.k}"`} style="cursor:${d.future?'default':'pointer'}"><div class="wbar"><i style="height:${d.min?Math.max(8,Math.round(d.min/max*100)):d.read?6:0}%"></i></div><span class="wdot ${d.read?'on':''}"></span><small>${d.lbl}</small><b>${d.min?fmtMin(d.min):d.read?'✓':''}</b></div>`).join('')}</div>
    <div class="statgrid" style="margin-top:10px">${[[st.cur+(st.cur===1?' dia':' dias'),st.readToday||!st.cur?'sequência atual':'sequência (leia hoje!)'],[st.best+(st.best===1?' dia':' dias'),'maior sequência'],[read+'/7','dias lidos na semana'],
-     [fmtMin(wk),'na semana'],[sessWk,'sessões na semana'],[fmtMin(total),'tempo total registrado']].map(([v,k])=>`<div class="statc"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div></div>`}
-function sessionsHTML(b){const ss=[...(b.sessions||[])].sort((x,y)=>y.at.localeCompare(x.at));const t=totalMin(b);
-  return`<div class="sec"><div class="sec-h"><h3>Tempo de leitura</h3><button class="linkbtn" data-sess-add="${esc(b.id)}">+ sessão manual</button></div>
-   <div class="statgrid" style="grid-template-columns:repeat(3,1fr)"><div class="statc"><b>${t?fmtMin(t):'0 min'}</b><span>tempo total</span></div><div class="statc"><b>${ss.length}</b><span>sessões</span></div><div class="statc"><b>${ss.length?fmtMin(Math.round(t/ss.length)):'—'}</b><span>média por sessão</span></div></div>
-   ${ss.length?`<div class="rowlist" style="margin-top:10px">${ss.slice(0,50).map(z=>`<div class="rowi" style="grid-template-columns:1fr auto auto;cursor:default"><div class="what"><b>${esc(C.longDate(z.at))}</b><small>${z.mode==='timer'?'timer':z.mode==='stop'?'cronômetro':'manual'}</small></div><span class="pill">${fmtMin(z.min)}</span><button class="iconbtn" style="width:34px;height:34px" data-sess-del="${esc(z.id)}" aria-label="Excluir sessão">${I.trash}</button></div>`).join('')}</div>`:'<p class="hint" style="margin-top:10px">Nenhuma sessão ainda. Use “Ler agora” para cronometrar.</p>'}</div>`}
+     [fmtMin(wk),'na semana'],[sessWk,'registros na semana'],[fmtMin(total),'tempo total registrado']].map(([v,k])=>`<div class="statc"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div></div>`}
+function sessionsHTML(b){const ss=[...(b.sessions||[])].sort((x,y)=>y.at.localeCompare(x.at));const t=totalMin(b),timed=ss.filter(z=>z.min>0).length,nd=new Set(ss.map(z=>z.at.slice(0,10))).size;
+  return`<div class="sec"><div class="sec-h"><h3>Tempo de leitura</h3><button class="linkbtn" data-log="${esc(b.id)}">+ registrar leitura</button></div>
+   <div class="statgrid" style="grid-template-columns:repeat(3,1fr)"><div class="statc"><b>${t?fmtMin(t):'0 min'}</b><span>tempo total</span></div><div class="statc"><b>${nd}</b><span>${nd===1?'dia com leitura':'dias com leitura'}</span></div><div class="statc"><b>${timed?fmtMin(Math.round(t/timed)):'—'}</b><span>média por sessão</span></div></div>
+   ${ss.length?`<div class="rowlist" style="margin-top:10px">${ss.slice(0,50).map(z=>`<div class="rowi" style="grid-template-columns:1fr auto auto;cursor:default"><div class="what"><b>${esc(z.mode==='mark'||z.allDay?C.longDate(z.at.slice(0,10)):C.longDate(z.at))}</b><small>${modeLabel(z)}</small></div><span class="pill">${z.min?fmtMin(z.min):'lido'}</span><button class="iconbtn" style="width:34px;height:34px" data-sess-del="${esc(z.id)}" aria-label="Excluir registro">${I.trash}</button></div>`).join('')}</div>`:'<p class="hint" style="margin-top:10px">Nada registrado ainda. Use “Ler agora” para cronometrar ou “Marcar leitura” para registrar o dia, com ou sem o tempo.</p>'}</div>`}
 
 const Sess=(()=>{const KEY='libra_session';let S=null,iv=null,sh=null,wake=null,alarmed=false;
   try{S=JSON.parse(C.ls.get(KEY,'null'))}catch{S=null}
@@ -164,37 +170,78 @@ const Sess=(()=>{const KEY='libra_session';let S=null,iv=null,sh=null,wake=null,
       S=null;persist();lock(false);App.api.save();App.api.render();App.api.refreshDetail();tick();sh.close();
       C.ask('Sessão salva',`${fmtMin(Math.max(1,min))} de leitura em “${b.title}”. Quer escrever uma postagem sobre o que leu?`,'Escrever').then(v=>{if(v)C.composer(b,null,()=>{App.api.save();App.api.openDetail(b.id,'posts');App.api.render()})})};
     ensureTick();draw()}
-  function manual(bookId){const b=App.api.byId(bookId);if(!b)return;const s2=C.sheet(`<h3>Sessão manual</h3><p>${esc(b.title)}</p><div class="form"><div class="field"><label for="mAt">Quando</label><input id="mAt" type="datetime-local" value="${C.nowLocal()}"></div><div class="field"><label for="mMin">Minutos</label><input id="mMin" type="number" inputmode="numeric" min="1" value="30"></div></div><div class="sheet-actions"><button class="btn ghost" data-x>Cancelar</button><button class="btn primary" data-ok>Adicionar</button></div>`);
-    s2.el.querySelector('[data-x]').onclick=()=>s2.close();s2.el.querySelector('[data-ok]').onclick=()=>{const min=parseInt(s2.el.querySelector('#mMin').value),at=s2.el.querySelector('#mAt').value;if(!(min>0)||!at){C.toast('Informe data e minutos.');return}
-      b.sessions=b.sessions||[];b.sessions.push({id:C.uid('s'),at,min,mode:'manual'});App.api.save();App.api.render();App.api.refreshDetail();s2.close();C.toast('Sessão adicionada.')}}
+  /* registrar que leu num dia, com ou sem o tempo */
+  function log({bookId,day}={}){const items=App.api.items;if(!items.length){C.toast('Adicione um livro primeiro.');return}
+    const td=C.todayISO();day=day&&day<=td?day:td;let withTime=C.ls.get('libra_log_time','0')==='1';
+    const opts=[...items].sort((a,b)=>(b.status==='Lendo')-(a.status==='Lendo')||a.title.localeCompare(b.title,'pt-BR'));
+    const sel=App.api.byId(bookId)?bookId:opts.find(b=>b.status==='Lendo')?.id||opts[0].id;
+    const s2=C.sheet(`<h3>Registrar leitura</h3><p>Marque que leu, sem precisar do timer. O tempo é opcional.</p>
+      <div class="form"><div class="field w"><label for="lBook">Livro</label><select id="lBook">${opts.map(b=>`<option value="${esc(b.id)}" ${b.id===sel?'selected':''}>${esc(b.title)}${b.status==='Lendo'?' · lendo':''}</option>`).join('')}</select></div>
+      <div class="field w"><label for="lDay">Dia</label><input id="lDay" type="date" max="${td}" value="${day}"></div>
+      <div class="field w"><span class="lb">Tempo de leitura</span><div class="toggles"><label class="tg"><input type="radio" name="lt" value="0" ${withTime?'':'checked'}><span>Não informar</span></label><label class="tg"><input type="radio" name="lt" value="1" ${withTime?'checked':''}><span>Informar minutos</span></label></div>
+        <div class="mins ${withTime?'':'hidden'}" id="lMins">${[10,15,20,30,45,60,90].map(m=>`<button type="button" data-m="${m}">${fmtMin(m)}</button>`).join('')}<input id="lMin" type="number" inputmode="numeric" min="1" max="1440" placeholder="min" aria-label="Minutos"></div></div></div>
+      <div class="sheet-actions"><button class="btn ghost" data-x>Cancelar</button><button class="btn primary" data-ok>${I.check}Registrar</button></div>`);
+    const q=x=>s2.el.querySelector(x);const drawM=()=>{const v=q('#lMin').value;s2.el.querySelectorAll('#lMins [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===v))};
+    s2.el.addEventListener('change',e=>{if(e.target.name!=='lt')return;withTime=e.target.value==='1';C.ls.set('libra_log_time',withTime?'1':'0');q('#lMins').classList.toggle('hidden',!withTime);if(withTime)q('#lMin').focus()});
+    q('#lMins').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;q('#lMin').value=b.dataset.m;drawM()};q('#lMin').oninput=drawM;
+    q('[data-x]').onclick=()=>s2.close();
+    q('[data-ok]').onclick=()=>{const b=App.api.byId(q('#lBook').value),d=q('#lDay').value;if(!b)return;if(!d||d>td){C.toast('Escolha um dia até hoje.');return}
+      let min=0;if(withTime){min=parseInt(q('#lMin').value);if(!(min>0&&min<=1440)){C.toast('Informe os minutos ou escolha “Não informar”.');return}}
+      b.sessions=b.sessions||[];const same=b.sessions.filter(z=>z.at.slice(0,10)===d);
+      if(!min&&same.length){C.toast('Esse dia já está registrado para este livro.');s2.close();return}
+      if(min)b.sessions=b.sessions.filter(z=>!(z.mode==='mark'&&z.at.slice(0,10)===d)); /* com tempo, a marcação simples do dia fica redundante */
+      const z={id:C.uid('s'),at:d+'T'+(d===td?C.nowLocal().slice(11):'12:00'),min,mode:min?'manual':'mark'};if(d!==td)z.allDay=true; /* dia passado: hora desconhecida */
+      b.sessions.push(z);
+      if(b.status!=='Lendo'&&b.status!=='Lido'){b.status='Lendo';if(!b.start)b.start=d;if(!b.year)b.year=d.slice(0,4)}
+      App.api.save();App.api.render();App.api.refreshDetail();s2.close();
+      const when=d===td?'hoje':C.dayLabel(d);C.toast(min?`${fmtMin(min)} de leitura registrados ${d===td?'hoje':'em '+when}.`:`Leitura marcada ${d===td?'hoje':'em '+when}.`)}}
   if(running())ensureTick();
-  return{open,running,manual,bar}})();
+  return{open,running,log,bar}})();
+/* ===== calendário de leitura ===== */
+const CAL_ICON='<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const MONTH_NAMES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+let calMonth=C.todayISO().slice(0,7);
+const heat=min=>min>=90?'l4':min>=45?'l3':min>=20?'l2':'l1';
+function calHTML(api){const ds=dayStats(api.items),td=C.todayISO(),[y,m]=calMonth.split('-').map(Number);
+  const nd=new Date(y,m,0).getDate(),lead=(new Date(y,m-1,1).getDay()+6)%7,cells=[];for(let i=0;i<lead;i++)cells.push('<div class="cd out"></div>');
+  let mDays=0,mMin=0,mN=0,run=0,best=0;const mBooks=new Map();
+  for(let d=1;d<=nd;d++){const k=`${calMonth}-${C.pad(d)}`,s=ds.get(k),fut=k>td;
+    if(s){mDays++;mMin+=s.min;mN+=s.n;run++;best=Math.max(best,run);for(const[id,mn]of s.books)mBooks.set(id,(mBooks.get(id)||0)+mn)}else run=0;
+    cells.push(`<button type="button" class="cd ${s?heat(s.min):''} ${k===td?'today':''} ${fut?'future':''}" ${fut?'disabled':`data-cal-day="${k}"`} aria-label="${esc(C.longDate(k))}"><span class="n">${d}</span><span class="m">${s?(s.min?fmtMin(s.min):'✓'):''}</span></button>`)}
+  const books=[...mBooks].map(([id,mn])=>[api.byId(id),mn]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]),isCur=calMonth===td.slice(0,7);
+  const sw=p=>`<i style="background:color-mix(in srgb,var(--heat) ${p}%,var(--surface))"></i>`;
+  return`<div class="calnav"><h2>${MONTH_NAMES[m-1]} ${y}</h2>${isCur?'':'<button class="linkbtn" data-cal-nav="0">Hoje</button>'}<button class="iconbtn" data-cal-nav="-1" aria-label="Mês anterior">${I.back}</button><button class="iconbtn" data-cal-nav="1" aria-label="Próximo mês" ${isCur?'disabled':''}>${I.chev}</button></div>
+   <div class="cal">${['seg','ter','qua','qui','sex','sáb','dom'].map(w=>`<div class="wh">${w}</div>`).join('')}${cells.join('')}</div>
+   <div class="calleg">menos ${sw(0)}${sw(18)}${sw(38)}${sw(62)}${sw(100)} mais · ✓ lido sem tempo</div>
+   <div class="sec"><div class="sec-h"><h3>Resumo de ${MONTH_NAMES[m-1]}</h3></div><div class="statgrid">${[[mDays,mDays===1?'dia com leitura':'dias com leitura'],[fmtMin(mMin),'tempo registrado'],[best+(best===1?' dia':' dias'),'maior sequência no mês'],
+     [mN,'registros'],[mDays&&mMin?fmtMin(Math.round(mMin/mDays)):'—','média por dia lido'],[books.length,books.length===1?'livro':'livros']].map(([v,k])=>`<div class="statc"><b>${esc(v)}</b><span>${esc(k)}</span></div>`).join('')}</div></div>
+   ${books.length?`<div class="sec"><div class="sec-h"><h3>Livros do mês</h3></div><div class="calbooks">${books.map(([b,mn])=>`<div class="mini" data-open="${esc(b.id)}">${cover(b)}<b>${esc(b.title)}</b><small>${mn?fmtMin(mn):'sem tempo'}</small></div>`).join('')}</div></div>`:''}
+   <p class="hint" style="text-align:center;margin-top:22px">Toque em um dia para ver ou registrar leituras.</p>`}
+function daySheet(day){const td=C.todayISO();
+  const draw=()=>{const ents=App.api.items.flatMap(b=>(b.sessions||[]).filter(z=>z.at.slice(0,10)===day).map(z=>({b,z}))).sort((x,y)=>x.z.at.localeCompare(y.z.at));
+    const tot=ents.reduce((s,e)=>s+(+e.z.min||0),0),nb=new Set(ents.map(e=>e.b.id)).size;
+    return`<h3>${esc(C.longDate(day))}</h3><p>${ents.length?`${tot?fmtMin(tot)+' de leitura':'Leitura marcada, sem tempo'} · ${nb} ${nb===1?'livro':'livros'}`:'Nenhuma leitura registrada neste dia.'}</p>
+      ${ents.map(({b,z})=>`<div class="dayent"><div data-open="${esc(b.id)}" style="cursor:pointer">${cover(b,'thumb')}</div><div style="min-width:0;cursor:pointer" data-open="${esc(b.id)}"><b>${esc(b.title)}</b><small>${modeLabel(z)}${z.mode!=='mark'&&!z.allDay&&z.at.length>10?' · '+z.at.slice(11,16):''}</small></div><span class="pill">${z.min?fmtMin(z.min):'lido'}</span><button class="iconbtn" style="width:34px;height:34px" data-del-ent="${esc(b.id)}|${esc(z.id)}" aria-label="Excluir registro">${I.trash}</button></div>`).join('')}
+      <div class="sheet-actions"><button class="btn primary block" data-add>${I.plus}Registrar leitura neste dia</button></div>`};
+  const sh=C.sheet(draw());const body=()=>{sh.el.innerHTML='<div class="grab"></div>'+draw()};
+  sh.el.addEventListener('click',async e=>{if(e.target.closest('[data-open]')){sh.close();return}
+    if(e.target.closest('[data-add]')){sh.close();Sess.log({day});return}
+    const del=e.target.closest('[data-del-ent]');if(del){const[bid,zid]=del.dataset.delEnt.split('|');const b=App.api.byId(bid);if(!b)return;
+      if(!await C.ask('Excluir registro',`Remover este registro de “${b.title}”?`,'Excluir',true))return;b.sessions=b.sessions.filter(z=>z.id!==zid);App.api.save();App.api.render();App.api.refreshDetail();if(document.body.contains(sh.el))body()}});
+  if(day>td)sh.el.querySelector('[data-add]').remove()}
+
 document.addEventListener('click',async e=>{const st=e.target.closest('[data-sess]');if(st){Sess.open(st.dataset.sess||undefined);return}
-  const ad=e.target.closest('[data-sess-add]');if(ad){Sess.manual(ad.dataset.sessAdd);return}
-  const dl=e.target.closest('[data-sess-del]');if(dl){const b=App.api.byId(App.api.currentId);if(!b)return;if(!await C.ask('Excluir sessão','Esta sessão será removida do tempo de leitura.','Excluir',true))return;b.sessions=b.sessions.filter(z=>z.id!==dl.dataset.sessDel);App.api.save();App.api.render();App.api.refreshDetail()}});
-document.head.insertAdjacentHTML('beforeend',`<style>
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 10px 10px}
-.wd{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
-.wbar{width:100%;max-width:26px;height:64px;border-radius:7px;background:var(--surface2);position:relative;overflow:hidden}
-.wbar i{position:absolute;left:0;right:0;bottom:0;background:var(--ok);border-radius:7px}
-.wd.future .wbar{opacity:.45}.wd small{font-size:11px;color:var(--faint)}.wd.today small{color:var(--text);font-weight:600}
-.wd b{font-size:10px;font-weight:500;color:var(--sub);height:13px;white-space:nowrap}
-.wdot{width:7px;height:7px;border-radius:50%;border:1.5px solid var(--line2)}.wdot.on{background:var(--ok);border-color:var(--ok)}
-.clock{position:relative;width:220px;height:220px;margin:18px auto 6px}
-.clock svg{width:100%;height:100%;transform:rotate(-90deg)}
-.clock circle{fill:none;stroke-width:8}.clock .trk{stroke:var(--surface2)}.clock .prg{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:565.5;transition:stroke-dashoffset .25s linear}
-.clock>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.clock b{font:500 46px/1 var(--serif);font-variant-numeric:tabular-nums}.clock small{color:var(--sub);font-size:12px;margin-top:6px}
-.sessbar{position:fixed;left:14px;right:84px;bottom:calc(var(--tab) + var(--sab) + 20px);z-index:31;height:48px;border-radius:14px;border:1px solid var(--line2);background:var(--surface);box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;padding:0 14px;cursor:pointer;text-align:left}
-.sessbar .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}.sessbar b{font-variant-numeric:tabular-nums;font-size:15px}
-.sessbar .s{font-size:11px;color:var(--ok)}.sessbar.paused .s{color:var(--warn)}
-</style>`);
+  const lg=e.target.closest('[data-log]');if(lg){Sess.log({bookId:lg.dataset.log||undefined,day:lg.dataset.day});return}
+  const cd=e.target.closest('[data-cal-day]');if(cd){daySheet(cd.dataset.calDay);return}
+  const nv=e.target.closest('[data-cal-nav]');if(nv){const v=+nv.dataset.calNav;if(!v)calMonth=C.todayISO().slice(0,7);else{const[y,m]=calMonth.split('-').map(Number),d=new Date(y,m-1+v,1);calMonth=`${d.getFullYear()}-${C.pad(d.getMonth()+1)}`}App.api.render();return}
+  const dl=e.target.closest('[data-sess-del]');if(dl){const b=App.api.byId(App.api.currentId);if(!b)return;if(!await C.ask('Excluir registro','Este registro será removido do tempo de leitura.','Excluir',true))return;b.sessions=b.sessions.filter(z=>z.id!==dl.dataset.sessDel);App.api.save();App.api.render();App.api.refreshDetail()}});
 setTimeout(()=>Sess.bar(),0);
 
 const SEED=JSON.parse(document.getElementById('seed').textContent);
-App.init({id:'libra',collection:'books',otherCollection:'movies',otherApp:'Muv',otherNounPl:'filmes',storageKey:'minha_biblioteca_leituras_v1',version:'2.2.0',
-  title:'Libra',libLabel:'Livros',noun:'livro',Noun:'Livro',nounPl:'livros',searchPlaceholder:'Título ou autor…',
+App.init({id:'libra',collection:'books',otherCollection:'movies',otherApp:'Muv',otherNounPl:'filmes',storageKey:'minha_biblioteca_leituras_v1',version:'2.3.0',
+  title:'Libra',libLabel:'Biblioteca',noun:'livro',Noun:'Livro',nounPl:'livros',searchPlaceholder:'Título ou autor…',
   libIcon:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 20a2 2 0 0 0 2 2h13v-4"/></svg>',
+  tabs:[{id:'cal',label:'Calendário',title:'Calendário',eyebrow:'Diário de leitura',icon:CAL_ICON,render:calHTML,fab:()=>Sess.log()}],
   normal,seed:()=>SEED.map(normal),legacy,mkey,card,row,homeHTML,heroHTML,fichaHTML,actions,formHTML,fill,read,toCSV,fromCSV,fill_covers,
   searchText:b=>[b.title,b.authors.join(' '),b.shelves.join(' '),(b.posts||[]).map(p=>p.text).join(' ')].join(' '),
   filters:[{k:'status',label:'Status',keyOf:b=>[b.status||'Sem status'],dot,order:(a,c)=>{const r=v=>{const i=STATUSES.indexOf(v);return i<0?9:i};return r(a)-r(c)}},
